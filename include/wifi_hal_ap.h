@@ -3256,8 +3256,8 @@ typedef struct {
   BOOL vapStatsEnable;      /**< Whether VAP statistics are enabled. This field should not be implemented in the HAL. */
 
   wifi_vap_security_t security;    /**< Security settings. */
-  /* Interworking (802.11u element, Roaming Consortium, ANQP and Passpoint) is no longer part of the VAP:
-   * it is held once per radio (wifi_interworking_t), see wifi_hal_setRadioInterworkingPayload(). */
+  /* Interworking (802.11u element, Roaming Consortium, ANQP and Passpoint) is no longer part of the BSS:
+   * it is held once per radio, see wifi_vap_info_t::interworking. */
   wifi_preassoc_control_t preassoc;  /**< Pre-association control settings. */
   wifi_postassoc_control_t postassoc; /**< Post-association control settings. */
   amenities_network_config_t am_config;  /**< Connected Building Phase Two */
@@ -3316,6 +3316,15 @@ typedef struct
         wifi_front_haul_bss_t bss_info; /**< Fronthaul BSS information. */
         wifi_back_haul_sta_t sta_info; /**< Backhaul station information. */
     } u;
+    /**
+     * Radio level interworking data (802.11u element, Roaming Consortium, ANQP and Passpoint)
+     * for AP VAPs. It may be NULL. The caller owns it; the HAL only reads it during
+     * wifi_createVAP() and copies it into the interworking data of the radio the VAP maps to
+     * (hotspot_secure_5g: radio 1, hotspot_secure_6g: radio 2, hotspot_secure_2g and all other
+     * VAPs: radio 0). The HAL never keeps the pointer, so the caller can clear it after the call
+     * and the pointer returned by wifi_getRadioVapInfoMap() is always NULL.
+     */
+    wifi_interworking_t *interworking;
 } __attribute__((packed)) wifi_vap_info_t;
 
 /**
