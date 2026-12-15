@@ -3110,7 +3110,7 @@ typedef struct
     wifi_roamingConsortiumElement_t roamingConsortium; /**< Roaming consortium element. */
     wifi_anqp_settings_t anqp;        /**< ANQP settings. >>*should not to be implemented in the HAL**<< */
     wifi_passpoint_settings_t passpoint; /**< Passpoint settings. */
-} __attribute__((packed)) wifi_interworking_t;
+} wifi_interworking_t;
 
 /**
  * @brief Pre-association control settings.
